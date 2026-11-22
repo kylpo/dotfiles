@@ -397,3 +397,7 @@ fi
 
 # Added by Antigravity
 export PATH="/Users/kylpo/.antigravity/antigravity/bin:$PATH"
+
+# >>> the-way >>>
+export THE_WAY_DOCS="/Users/kylpo/github/the-way/docs"
+# <<< the-way <<<

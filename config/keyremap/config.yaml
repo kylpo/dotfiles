@@ -9,8 +9,12 @@ keyboards:
   - name: "Microsoft® Nano Transceiver v2.1"
     vendor_id: 0x045E
     product_id: 0x07A5
-    enabled: false
-    remappings: []
+    enabled: true
+    remappings:
+      - from: left_option
+        to: left_control
+      - from: left_control
+        to: left_option
 
   - name: "Rhymestone"
     vendor_id: 0xFEED

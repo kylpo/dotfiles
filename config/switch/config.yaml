@@ -1,34 +1,46 @@
-# FocusSwitcher config — window switcher overlay.
-#
-# Ctrl+T cycles forward through windows on the current space.
-# Ctrl+R cycles backward. Release modifiers to focus the selection.
+# Switch settings: edit this file, or use Settings… in the Switch menu.
+# Comments are rewritten on every save, so comments you add are not kept.
+# A commented-out key shows its default; uncomment it to change the value.
 
-# Automatically reload config when the file changes on disk.
-# Changing false → true requires a restart.
-hot_reload: true
+# Show Switch's icon in the menu bar. When it's hidden, open Switch again to reach Settings.
+# show_menubar_icon: true
 
-show_menubar_icon: true
-
-hotkeys:
-  next: "ctrl+t"
-  previous: "ctrl+r"
+# A hotkey is modifiers plus one key, joined by "+", like "ctrl+shift+t".
+# Modifiers: ctrl, alt (option), shift, cmd. Keys: a–z, 0–9, f1–f20, arrows,
+# space, return, tab, delete, escape, home, end, pageup, pagedown, punctuation.
+# Hold the modifiers and press again to move; release them to switch.
+# hotkeys:
+#   # Opens the switcher, then moves forward through this Space's windows.
+#   next: "ctrl+t"
+#   # Opens the switcher, then moves backward.
+#   previous: "ctrl+r"
 
 ui:
-  icon_size: 256
-  highlight_color: "#6FC3DF"
-  highlight_alpha: 0.8
-  background_color: "#4D4D4D"
-  background_alpha: 1.0
+  # Width and height of each app icon, in points. Shrinks to fit when many windows are open.
+  # icon_size: 256
+  # Color of the selected window's highlight, as "#RRGGBB".
+  # highlight_color: "#6FC3DF"
+  # From 0 (transparent) to 1 (opaque).
+  # highlight_alpha: 0.8
+  # Color of the switcher's background, as "#RRGGBB".
+  # background_color: "#4D4D4D"
+  # From 0 (transparent) to 1 (opaque).
+  # background_alpha: 1.0
+  # Show each window's title under its icon. Needs the Screen Recording permission.
   show_titles: true
+  # Needs the Screen Recording permission.
   show_thumbnails: true
-  corner_radius: 25
+  # Rounding of the switcher's corners, in points.
+  # corner_radius: 25
 
-modifier_dismiss:
-  check_interval_ms: 50
-  ignore: [capslock]
+# modifier_dismiss:
+#   # How often Switch checks whether the hotkey's modifiers were released, in milliseconds. Lower feels snappier and uses more CPU.
+#   check_interval_ms: 50
+#   # Modifiers to ignore when deciding all are released, like ["capslock"]. Caps Lock is always ignored.
+#   ignore: ["capslock"]
 
-# Delay (ms) before focusing the selected window on dismiss.
+# Wait before focusing the selected window, in milliseconds. 0 focuses immediately.
 focus_delay_ms: 0
 
-# Delay (ms) before drawing the switcher UI after activation.
-draw_delay_ms: 200
+# Wait before showing the switcher, in milliseconds, so a quick tap switches without it flashing up.
+# draw_delay_ms: 200

@@ -1,0 +1,1 @@
+- Move scratch files to the Trash with `trash` as soon as you're done with them: temp files, logs, copies and build folders you made, in the scratchpad or anywhere else.

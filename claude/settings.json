@@ -116,7 +116,12 @@
       "Bash(git branch --list)",
       "Bash(git branch --all)",
       "Bash(git branch --show-current)",
-      "Read(//Users/kylpo/github/decisions-dot-md/**)"
+      "Read(//Users/kylpo/github/decisions-dot-md/**)",
+      "Bash(review-rules:*)",
+      "Bash(parse-rules:*)",
+      "Bash(list-rule-sources:*)",
+      "Bash(list-claude-sources:*)",
+      "Read(//Users/kylpo/github/claude-rules/**)"
     ],
     "deny": [
       "AskUserQuestion"
@@ -301,6 +306,15 @@
             "command": "path=$(jq -r '.tool_input.file_path // empty'); if printf '%s' \"$path\" | grep -Eq '/\\.blaster-(plan\\.md|metadata\\.json)$'; then printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"This file is script-owned. To change the plan, edit .blaster-analysis.md and re-run ~/.claude/skills/blaster/scripts/build-plan.sh. To change metadata, re-run ~/.claude/skills/blaster/scripts/orient.sh (mid-pipeline package discovery / lever re-resolution) or bin/blaster-setup.sh (ticket fields).\"}}'; fi"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "command": "'/Users/kylpo/.local/libexec/write-gate/write-gate' --registry '/Users/kylpo/.claude/write-gates'; s=$?; [ \"$s\" -eq 0 ] || [ \"$s\" -eq 2 ] || { printf 'write-gate: %s exited %s, so this call is denied. Outside an agent, run %s in your own terminal, or remove this hook from your settings.\\n' '/Users/kylpo/.local/libexec/write-gate/write-gate' \"$s\" '/Users/kylpo/github/tools/write-gate/install.sh' >&2; s=2; }; exit \"$s\"",
+            "type": "command"
+          }
+        ],
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash"
       }
     ],
     "PostToolUse": [
