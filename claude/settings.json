@@ -276,7 +276,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cmd=$(jq -r '.tool_input.command // empty'); if printf '%s' \"$cmd\" | grep -Eq '(^|[|;&(`[:space:]])(cat|less|more|head|tail|sed|awk|nl|fold|strings|od|xxd|grep|rg|yq|bat)[[:space:]][^|;&]*\\.levers\\.yml([^a-zA-Z0-9_/.-]|$)'; then printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Use `levers get [<key>] --at <path>` (omit the key for the full merged view) to read the effective value. Reading .levers.yml directly skips inheritance resolution between root and package files.\"}}'; fi"
+            "command": "cmd=$(jq -r '.tool_input.command // empty'); if printf '%s' \"$cmd\" | grep -Eq '(^|[|;&(`[:space:]])(cat|less|more|head|tail|sed|awk|nl|fold|strings|od|xxd|grep|rg|yq|bat)[[:space:]][^|;&]*(\\.levers|\\.config/levers)\\.toml([^a-zA-Z0-9_/.-]|$)'; then printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Use `levers get [<key>] --at <path>` (omit the key for the full merged view) to read the effective value. Reading a levers.toml directly skips inheritance resolution between root and package files.\"}}'; fi"
           }
         ]
       },
@@ -285,7 +285,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "path=$(jq -r '.tool_input.file_path // empty'); if printf '%s' \"$path\" | grep -Eq '(^|/)\\.levers\\.yml$'; then printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Use `levers get [<key>] --at <path>` (omit the key for the full merged view) to read the effective value. Reading .levers.yml directly skips inheritance resolution between root and package files.\"}}'; fi"
+            "command": "path=$(jq -r '.tool_input.file_path // empty'); if printf '%s' \"$path\" | grep -Eq '(^|/)(\\.levers|\\.config/levers)\\.toml$'; then printf '%s' '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Use `levers get [<key>] --at <path>` (omit the key for the full merged view) to read the effective value. Reading a levers.toml directly skips inheritance resolution between root and package files.\"}}'; fi"
           }
         ]
       },
@@ -308,13 +308,13 @@
         ]
       },
       {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
         "hooks": [
           {
-            "command": "'/Users/kylpo/.local/libexec/write-gate/write-gate' --registry '/Users/kylpo/.claude/write-gates'; s=$?; [ \"$s\" -eq 0 ] || [ \"$s\" -eq 2 ] || { printf 'write-gate: %s exited %s, so this call is denied. Outside an agent, run %s in your own terminal, or remove this hook from your settings.\\n' '/Users/kylpo/.local/libexec/write-gate/write-gate' \"$s\" '/Users/kylpo/github/tools/write-gate/install.sh' >&2; s=2; }; exit \"$s\"",
-            "type": "command"
+            "type": "command",
+            "command": "'/Users/kylpo/.local/libexec/write-gate/write-gate' --registry '/Users/kylpo/.claude/write-gates'; s=$?; [ \"$s\" -eq 0 ] || [ \"$s\" -eq 2 ] || { printf 'write-gate: %s exited %s, so this call is denied. Outside an agent, run %s in your own terminal, or remove this hook from your settings.\\n' '/Users/kylpo/.local/libexec/write-gate/write-gate' \"$s\" '/Users/kylpo/github/tools/write-gate/install.sh' >&2; s=2; }; exit \"$s\""
           }
-        ],
-        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash"
+        ]
       }
     ],
     "PostToolUse": [
@@ -517,7 +517,8 @@
       "effortLevel": "medium"
     },
     "claude-opus-5-5": {
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": 1000000
     },
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
@@ -525,6 +526,7 @@
   },
   "tui": "default",
   "autoMemoryEnabled": false,
+  "idleCompaction": false,
   "skipWorkflowUsageWarning": true,
   "verbose": true,
   "agentPushNotifEnabled": true
